@@ -1,0 +1,1 @@
+Common assets for all flavors.

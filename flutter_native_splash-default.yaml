@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#2196F3"
+  color_dark: "#0D47A1"
+  image: assets/flavors/default/brand.svg
+  image_dark: assets/flavors/default/brand.svg
+  android: true
+  ios: true
+  web: true
+  branding: assets/flavors/default/brand.png
+  android_12:
+    image: web/icons/Icon-512.png
+    image_dark: web/icons/Icon-192.png
+    branding: assets/flavors/default/brand.png

@@ -1,0 +1,56 @@
+/// 渠道枚举，表示应用在不同发渠道的运行环境。
+/// 当前支持：`default / xiaomi / huawei / oppo / vivo`。
+enum Flavor {defaultFlavor}
+
+/// 应用配置（按渠道），集中管理渠道相关的参数，如 API 地址、应用 ID 与展示名称。
+class AppConfig {
+  final Flavor flavor;
+  final String apiEndpoint;
+  final String appId;
+  final String displayName;
+
+  const AppConfig({
+    required this.flavor,
+    required this.apiEndpoint,
+    required this.appId,
+    required this.displayName,
+  });
+
+  /// 按渠道返回对应的配置。
+  static AppConfig forFlavor(Flavor f) {
+    switch (f) {
+      case Flavor.defaultFlavor:
+        return const AppConfig(
+          flavor: Flavor.defaultFlavor,
+          apiEndpoint: 'https://api.example.com',
+          appId: 'com.example.templelel.default',
+          displayName: 'Default',
+        );}
+  }
+}
+
+/// 渠道枚举转字符串（用于路径与日志输出）。
+String flavorToString(Flavor f) => switch (f) {
+  Flavor.defaultFlavor => 'default',};
+
+/// 校验渠道字符串是否合法：仅小写字母、数字与下划线，且以字母开头。
+bool isValidChannel(String channel) {
+  final regex = RegExp(r'^[a-z][a-z0-9_]*$');
+  return regex.hasMatch(channel);
+}
+
+/// 将外部传入的渠道字符串映射为 `Flavor`。
+/// 若非法或未知，打印日志并回退到 `Flavor.default`。
+Flavor flavorFromChannel(String channel) {
+  final normalized = channel.trim().toLowerCase();
+  if (!isValidChannel(normalized)) {
+    // ignore: avoid_print
+    print('Invalid channel "$channel"; falling back to "default"');
+    return Flavor.defaultFlavor;
+  }
+  switch (normalized) {
+    default:
+      // ignore: avoid_print
+      print('Unknown channel "$channel"; falling back to "default"');
+      return Flavor.defaultFlavor;      }
+}

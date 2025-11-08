@@ -1,0 +1,25 @@
+﻿{
+  "@@locale": "zh",
+  "appTitle": "template",
+  "helloWorld": "你好，{name}！",
+  "@helloWorld": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alice"
+      }
+    }
+  },
+  "currentFlavor": "当前渠道：{flavor}",
+  "@currentFlavor": {
+    "placeholders": {
+      "flavor": {
+        "type": "String",
+        "example": "main"
+      }
+    }
+  },
+  "languageName": "中文",
+  "switchToEnglish": "Switch to English",
+  "switchToChinese": "切换到中文"
+}
